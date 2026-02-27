@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MKR BAKERS</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #fff8f0;
+            text-align: center;
+        }
+
+        h1 {
+            background-color: #d2691e;
+            color: white;
+            padding: 15px;
+        }
+
+        .product {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 15px;
+            display: inline-block;
+            width: 250px;
+            background: white;
+        }
+
+        img {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        button {
+            background-color: #d2691e;
+            color: white;
+            padding: 8px;
+            border: none;
+            cursor: pointer;
+        }
+
+        #adminPanel {
+            display: none;
+            margin: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>MKR BAKERS 🍰</h1>
+
+<button onclick="login()">Admin Login</button>
+
+<div id="adminPanel">
+    <h2>Add New Product</h2>
+    <input type="text" id="name" placeholder="Product Name"><br><br>
+    <input type="text" id="desc" placeholder="Description"><br><br>
+    <input type="text" id="price" placeholder="Price"><br><br>
+    <input type="text" id="image" placeholder="Image URL"><br><br>
+    <button onclick="addProduct()">Add Product</button>
+</div>
+
+<h2>Our Products</h2>
+<div id="products"></div>
+
+<script>
+    function login(MKR) {
+        var password = prompt("Enter Admin Password:");
+        if (password === "kavith@2012") {
+            document.getElementById("adminPanel").style.display = "block";
+        } else {
+            alert("Wrong password!");
+        }
+    }
+
+    function addProduct() {
+        var name = document.getElementById("name").value;
+        var desc = document.getElementById("desc").value;
+        var price = document.getElementById("price").value;
+        var image = document.getElementById("image").value;
+
+        var productDiv = document.createElement("div");
+        productDiv.className = "product";
+
+        productDiv.innerHTML = `
+            <img src="${image}" alt="">
+            <h3>${name}</h3>
+            <p>${desc}</p>
+            <p><b>$${price}</b></p>
+            <button onclick="buyProduct()">Buy</button>
+        `;
+
+        document.getElementById("products").appendChild(productDiv);
+
+        alert("Product Added!");
+    }
+
+    function buyProduct() {
+        alert("Thank you for your purchase! (Demo only)");
+    }
+</script>
+
+</body>
+</html>
